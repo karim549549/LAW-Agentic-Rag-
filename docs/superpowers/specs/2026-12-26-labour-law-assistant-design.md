@@ -102,7 +102,9 @@ One article is one chunk unless it is too long. Long articles split at numbered 
 
 ## Front end
 
-Two public sites to follow for patterns, not to copy:
+**Approval needed first:** the project owner confirms the reference site before anyone extracts its theme, fonts, layout or animations. No front-end work starts before that.
+
+Proposed references, not yet confirmed. We follow their patterns and do not copy their branding or assets:
 
 - **[Judy.legal](https://www.judy.legal/docs/ai-chat):** legal research chat with clickable source cards under each answer.
 - **[legislation.gov.uk](https://www.legislation.gov.uk/ukpga/1996/18/contents):** a law's nested table of contents, with a page for each section.
@@ -163,7 +165,7 @@ Each chunk is tested, reviewed and committed before the next starts.
 | 4 | Search | The four search setups are compared on the evaluation set |
 | 5 | Agent loop | It answers, asks and declines correctly in tests; invented citations are rejected |
 | 6 | API | Streaming, article endpoints and failure cases work |
-| 7 | Front end | Chat and article panel work in both languages, on desktop and phone |
+| 7 | Front end (starts after the reference site is confirmed) | Chat and article panel work in both languages, on desktop and phone |
 | 8 | Final evaluation and README | Held-back results are published with known weaknesses |
 | 9 | Live demo (optional) | The hosted version passes its own evaluation run |
 
@@ -171,3 +173,4 @@ Each chunk is tested, reviewed and committed before the next starts.
 
 1. A PDF of the Gazette text. Automated downloads from Manshurat and the ILO failed.
 2. A check of the expected articles in the evaluation set, ideally with someone who knows labour law.
+3. Confirmation of the front-end reference site.
