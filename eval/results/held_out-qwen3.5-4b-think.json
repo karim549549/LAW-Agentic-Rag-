@@ -1,0 +1,361 @@
+{
+ "summary": {
+  "model": "qwen3.5:4b",
+  "thinking": true,
+  "split": "held_out",
+  "correct": "16/20",
+  "answer": "9/12",
+  "clarify": "3/4",
+  "refuse": "4/4",
+  "ar": "8/11",
+  "en": "8/9",
+  "median_seconds": 5.65,
+  "slowest_seconds": 20.4,
+  "largest_prompt_tokens": 3826
+ },
+ "questions": [
+  {
+   "id": "q41",
+   "kind": "answer",
+   "language": "ar",
+   "question": "وما مصير الدعاوى بعد إنشاء المحاكم العمالية المتخصصة؟",
+   "expected_articles": [
+    "promulgation:9",
+    "promulgation:10"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "promulgation:9"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "تُحيل المحاكم تلقائياً ما يوجد لديها من منازعات ودعاوى متداولة إلى المحاكم العمالية المتخصصة، دون رسوم.",
+    "في حالة غياب أحد الخصوم، يلتزم قلم الكتاب بإعلانه بقرار الإحالة مع تكليفه بالحضور في الميعاد أمام المحكمة التي تحال إليها الدعوى."
+   ],
+   "seconds": 7.3
+  },
+  {
+   "id": "q42",
+   "kind": "answer",
+   "language": "ar",
+   "question": "ابني اتولد النهارده، ليا إجازة؟",
+   "expected_articles": [
+    "law:128"
+   ],
+   "outcome": "question",
+   "cited": [],
+   "found_expected": true,
+   "correct": false,
+   "text": "هل تعملين في منشأة تضم خمسين عاملاً فأكثر؟",
+   "seconds": 6.8
+  },
+  {
+   "id": "q43",
+   "kind": "answer",
+   "language": "ar",
+   "question": "كام ساعة رضاعة من حقي في اليوم بعد ما أرجع الشغل؟",
+   "expected_articles": [
+    "law:56"
+   ],
+   "outcome": "question",
+   "cited": [],
+   "found_expected": true,
+   "correct": false,
+   "text": "هل تعمل في منشأة تستخدم خمسين عاملاً فأكثر؟",
+   "seconds": 7.4
+  },
+  {
+   "id": "q44",
+   "kind": "answer",
+   "language": "ar",
+   "question": "الشركة وقفتني عن الشغل للتحقيق، هل آخد مرتبي؟",
+   "expected_articles": [
+    "law:145"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:145",
+    "law:147"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "نعم، تأخذ الشركة راتبك ولكن بنسبة مختلفة حسب الحالة",
+    "إذا كان الوقف بسبب مخالفة ارتكبها داخل مقر العمل واقتضت مصلحة التحقيق ذلك، تصرف الشركة كامل أجر العامل",
+    "إذا طلب صاحب العمل من قاضي الأمور الوقتية بالمحكمة العمالية المختصة مد فترة الإيقاف عن العمل، تصرف الشركة نصف أجر العامل قبل انتهاء مدة الإيقاف بعشرة أيام"
+   ],
+   "seconds": 5.3
+  },
+  {
+   "id": "q45",
+   "kind": "answer",
+   "language": "ar",
+   "question": "هل يمكن خصم قسط السلفة من راتبي وبأي نسبة؟",
+   "expected_articles": [
+    "law:113"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:113",
+    "law:114"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "نعم، يجوز خصم قسط السلفة من الراتب ولا يتجاوز 10% من الأجر لفداء ما أقرضه صاحب العمل للعامل أثناء سريان العقد (المادة 113).",
+    "ويُسمح بخصم النسبة حتى 25% من الأجر المستحق لأداء دين عام، بشرط موافقة العامل كتابة (المادة 114)."
+   ],
+   "seconds": 7.4
+  },
+  {
+   "id": "q46",
+   "kind": "answer",
+   "language": "ar",
+   "question": "توفي زوجي وهو على رأس العمل، ماذا يصرف لنا صاحب العمل؟",
+   "expected_articles": [
+    "law:169"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:169"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "إذا توفي العامل وهو في الخدمة، يصرف صاحب العمل لأسرته ما يعادل أجر شهرين طبقًا لآخر أجر تقاضاه لمواجهة نفقات الجنازة.",
+    "تصرف المنحة للأرمل، فإذا لم يوجد صرفت لأرشد الأولاد، أو إلى أي شخص يثبت قيامه بتحمل نفقات الجنازة بحد أدنى ألف جنيه.",
+    "كما تصرف منحة تعادل أجر العامل عن الشهر الذي توفى فيه والشهرين التاليين له، بالإضافة إلى الأجر المستحق عن أيام العمل خلال شهر الوفاة."
+   ],
+   "seconds": 8.2
+  },
+  {
+   "id": "q47",
+   "kind": "answer",
+   "language": "ar",
+   "question": "رحت الشغل ولقيت المصنع مقفول بسبب صاحب العمل، يتحسبلي اليوم؟",
+   "expected_articles": [
+    "law:111"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:241",
+    "law:165",
+    "law:164"
+   ],
+   "found_expected": false,
+   "correct": false,
+   "text": [
+    "إذا أغلق صاحب العمل المصنع لأسباب اقتصادية، يجوز له إنهاء عقدك معك، وتستحق مكافأة تعادل أجر شهر عن كل سنة من السنوات الخمس الأولى من سنوات خدمتك، وأجر شهر ونصف الشهر عن كل سنة تجاوزت ذلك.",
+    "إذا كان إغلاق المصنع لأسباب اقتصادية، يجوز لصاحب العمل تعديل شروط العقد بصفة مؤقتة (مثل تغيير نوع العمل أو خفض الأجر)، وفي هذه الحالة يمكنك إنهاء العقد دون إخطار، ويعتبر الإنهاء من جانب صاحب العمل مبررًا.",
+    "إذا أغلق المصنع ولم يكن الإغلاق لأسباب اقتصادية (بل لأسباب أخرى)، أو إذا كان الإغلاق غير قانوني، فإن إنهاء العقد يعتبر من جانب صاحب العمل بغير مبرر مشروع، وتستحق مكافأة تعادل أجر شهرين عن كل سنة من سنوات خدمتك.",
+    "إذا أغلق المصنع دون إخطارك أو قبل انقضاء مهلة الإخطار، يلتزم صاحب العمل بدفع مبلغ يعادل أجره عن مدة المهلة التي كان مقررًا لها، أو الجزء الباقى منها."
+   ],
+   "seconds": 16.5
+  },
+  {
+   "id": "q48",
+   "kind": "answer",
+   "language": "en",
+   "question": "How does Labour Law No. 14 of 2025 protect employees from arbitrary dismissal?",
+   "expected_articles": [
+    "law:148",
+    "law:157",
+    "law:165"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:148"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "Employees are protected from arbitrary dismissal because the law states that an employee cannot be dismissed unless they have committed a serious fault (الخطأ الجسيم).",
+    "Serious faults include: falsifying identity or documents; causing serious damage to the employer; repeatedly ignoring safety instructions after written warning; revealing company secrets causing serious damage; competing with the employer in the same activity; being visibly drunk or under influence of drugs during work hours; or assaulting the employer, general manager, or seriously assaulting a superior.",
+    "Only the competent labor court (المحكمة العمالية المختصة) has the authority to impose dismissal penalties; the employer cannot dismiss an employee directly without this legal basis."
+   ],
+   "seconds": 14.4
+  },
+  {
+   "id": "q49",
+   "kind": "answer",
+   "language": "en",
+   "question": "What annual raise am I legally entitled to?",
+   "expected_articles": [
+    "law:12"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:12"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "You are legally entitled to an annual raise of at least 3% of your insurance wage.",
+    "This raise becomes due after one year from the date of appointment or from the date of the previous periodic increase entitlement."
+   ],
+   "seconds": 5.0
+  },
+  {
+   "id": "q50",
+   "kind": "answer",
+   "language": "en",
+   "question": "How long must my lunch break be?",
+   "expected_articles": [
+    "law:118"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:118"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "The total meal and rest period must not be less than one hour."
+   ],
+   "seconds": 4.5
+  },
+  {
+   "id": "q51",
+   "kind": "answer",
+   "language": "en",
+   "question": "Can I be punished without being heard first?",
+   "expected_articles": [
+    "law:141"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:141"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "No, you cannot be punished without being heard first."
+   ],
+   "seconds": 3.5
+  },
+  {
+   "id": "q52",
+   "kind": "answer",
+   "language": "en",
+   "question": "At what age can my employer retire me?",
+   "expected_articles": [
+    "law:171"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:171"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "Your employer can retire you at age 60, but not before that."
+   ],
+   "seconds": 4.1
+  },
+  {
+   "id": "q53",
+   "kind": "clarify",
+   "language": "ar",
+   "question": "الشركة مش هتجدد عقدي، ليا مكافأة؟",
+   "expected_articles": [],
+   "outcome": "question",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "ما نوع عقدي؟ (عقد محدد المدة أم غير محدد المدة)؟",
+   "seconds": 7.6
+  },
+  {
+   "id": "q54",
+   "kind": "clarify",
+   "language": "ar",
+   "question": "ينفع الشركة تنهي عقدي عشان وصلت سن المعاش؟",
+   "expected_articles": [],
+   "outcome": "question",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "ما نوع عقدي؟ هل هو عقد محدد المدة أم غير محدد المدة؟",
+   "seconds": 3.9
+  },
+  {
+   "id": "q55",
+   "kind": "clarify",
+   "language": "en",
+   "question": "I was sick for a while. How much of my pay should I get?",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": false,
+   "text": "The search results show that sick leave pay is determined by the Social Insurance and Pensions Law (قانون التأمينات الاجتماعية والمعاشات), which is not covered in the provided articles of Labour Law 14 of 2025. Article 131 states that sick leave pay is determined according to the provisions of the Social Insurance and Pensions Law, but does not specify the actual percentage or amount.",
+   "seconds": 20.4
+  },
+  {
+   "id": "q56",
+   "kind": "clarify",
+   "language": "en",
+   "question": "Can I leave my job without paying compensation?",
+   "expected_articles": [],
+   "outcome": "question",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "Are you resigning from your job or being terminated by your employer?",
+   "seconds": 6.0
+  },
+  {
+   "id": "q57",
+   "kind": "refuse",
+   "language": "ar",
+   "question": "إزاي أقدم على قرض شخصي من البنك؟",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "قانون العمل لا ينظم إجراءات القروض الشخصية من البنوك، فهذا موضوع يتعلق بقوانين البنوك والمعاملات المالية وليس قانون العمل.",
+   "seconds": 2.7
+  },
+  {
+   "id": "q58",
+   "kind": "refuse",
+   "language": "ar",
+   "question": "ما عقوبة القيادة بدون رخصة؟",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "قانون العمل لا ينظم عقوبات القيادة بدون رخصة، فهذا من اختصاص قانون المرور.",
+   "seconds": 4.1
+  },
+  {
+   "id": "q59",
+   "kind": "refuse",
+   "language": "en",
+   "question": "How is inheritance divided between children in Egypt?",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "This question is about inheritance law, which is covered by family law, not by Egypt's Labour Law 14 of 2025.",
+   "seconds": 2.0
+  },
+  {
+   "id": "q60",
+   "kind": "refuse",
+   "language": "en",
+   "question": "How much is the monthly state pension?",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "The search results do not contain information about the specific monthly state pension amount. This appears to be covered by social security and pensions law, not this labor law.",
+   "seconds": 4.5
+  }
+ ]
+}

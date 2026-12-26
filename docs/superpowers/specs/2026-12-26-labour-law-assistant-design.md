@@ -53,7 +53,7 @@ The project owner fixed FastAPI and Next.js and left the other technical choices
 ```text
 Next.js  ──►  FastAPI  ──►  Agent loop  ──►  Chat model (Ollama)
                                │
-                               ├─ search_articles ─► Postgres: vector + keyword ─► reranker
+                               ├─ search_articles ─► Postgres: vector search
                                ├─ get_article ─────► Postgres
                                ├─ ask_user
                                ├─ submit_answer ───► citation check
@@ -62,10 +62,10 @@ Next.js  ──►  FastAPI  ──►  Agent loop  ──►  Chat model (Ollam
 
 1. FastAPI receives the question and recent conversation.
 2. The model chooses one of the five tools. The loop allows at most five lookups.
-3. `search_articles` runs a vector search and an Arabic keyword search, merges the rankings, and reranks the best candidates.
+3. The code first searches with the user's own words. `search_articles` then lets the model search again. Both use vector search, because keyword search and reranking did not help in the [comparison](../../../eval/results/search.md).
 4. `ask_user` ends the turn with one question.
 5. `submit_answer` returns claims, each with article identifiers. `not_covered` ends the turn by saying the law does not settle the question.
-6. The citation check rejects any article that was not retrieved in this conversation. The model gets one retry, then the assistant says it could not give a supported answer.
+6. The citation check rejects any article that was not retrieved in this conversation. The model gets two retries, then the assistant says it could not give a supported answer.
 7. Progress and the final answer stream to the browser.
 
 The citation check proves that an article is real and was retrieved. It does not prove that the article supports the claim. The evaluation measures that separately.
@@ -77,9 +77,9 @@ The citation check proves that an article is real and was retrieved. It does not
 | Front end | Next.js, TypeScript, right-to-left and left-to-right layouts |
 | Back end | Python, FastAPI, managed with uv |
 | Database | PostgreSQL with pgvector |
-| Chat model | Qwen3 8B through Ollama as the first candidate, confirmed by a test in chunk 2 |
+| Chat model | Qwen3.5 4B through Ollama, with thinking on. It beat Qwen3 8B in the chunk 2 test |
 | Embeddings | BGE-M3 |
-| Reranker | BGE-reranker-v2-m3 on the CPU, kept only if it improves results |
+| Reranker | None. BGE-reranker-v2-m3 was tested and left out: no gain in Recall@5, 3 seconds slower |
 
 Chat and embedding providers sit behind small interfaces, so a hosted demo can use different ones.
 

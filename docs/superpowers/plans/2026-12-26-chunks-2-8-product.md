@@ -37,18 +37,18 @@
 
 **Produces:** rows of `{id, split, language, kind, question, expected_articles, missing_fact, source_url}`; `kind` is `answer`, `clarify` or `refuse`; `split` is `dev` or `held_out`
 
-- [ ] Collect about 60 questions, of which 20 are `held_out`. Record a source link where a question comes from a public page, and mark written ones as `written`.
-- [ ] Test: identifiers are unique, every expected article exists, and both languages and all three kinds appear in both splits
-- [ ] State in the README who wrote and checked the labels
+- [x] Collect about 60 questions, of which 20 are `held_out`. Record a source link where a question comes from a public page, and mark written ones as `written`.
+- [x] Test: identifiers are unique, every expected article exists, and both languages and all three kinds appear in both splits
+- [x] State in the README who wrote and checked the labels
 
 ### Task 2 (chunk 2): Choose the chat model
 
-**Files:** `api/src/labour_law/ollama.py`, `eval/model_test.py`, `eval/results/model-test.md`
+**Files:** `api/src/labour_law/ollama.py`, `eval/run.py`, `eval/results/`
 
 **Produces:** `ChatModel.chat(messages: list[dict], tools: list[dict]) -> Reply(text, tool_calls)`, `Embedder.embed(texts: list[str]) -> list[list[float]]`
 
-- [ ] Run the same dev questions through Qwen3 8B, Qwen3.5 9B and Qwen3.5 4B with the real tool definitions
-- [ ] Measure valid tool calls, correct first action, and seconds per call; choose the model and record why
+- [x] Run the same dev questions through Qwen3 8B and Qwen3.5 4B (Qwen3.5 9B was dropped because it does not fit in the free GPU memory) with the real tool definitions
+- [x] Measure valid tool calls, correct first action, and seconds per call; choose the model and record why
 
 ### Task 3 (chunk 4): Search
 
@@ -56,9 +56,9 @@
 
 **Produces:** `split_article(article: Article) -> list[str]`, `Search.find(query: str, limit: int = 6, mode: str = "hybrid") -> list[Hit]`, `Hit(series, number, chapter, text, score)`
 
-- [ ] Test: every chunk maps to its article; a long article splits only at numbered clauses; an exact article number returns that article first
-- [ ] Implement vector search, Arabic keyword search and reciprocal rank fusion
-- [ ] Compare vector, keyword, hybrid and hybrid with reranking on Recall@5 and mean reciprocal rank; keep the reranker only if it helps
+- [x] Test: every chunk maps to its article; a long article splits only at numbered clauses; an exact article number returns that article first
+- [x] Implement vector search, Arabic keyword search and reciprocal rank fusion
+- [x] Compare vector, keyword, hybrid and hybrid with reranking on Recall@5 and mean reciprocal rank; keep the reranker only if it helps
 
 ### Task 4 (chunk 5): Agent loop
 
@@ -66,8 +66,8 @@
 
 **Produces:** `Agent.run(messages: list[Message]) -> AsyncIterator[Event]`, with events `status`, `question`, `answer`, `not_covered` and `error`
 
-- [ ] Test with a scripted model: answers with citations, asks a question, declines, rejects an unretrieved citation, retries once, stops after five tool calls
-- [ ] Implement the loop and the citation check
+- [x] Test with a scripted model: answers with citations, asks a question, declines, rejects an unretrieved citation, retries once, stops after five tool calls
+- [x] Implement the loop and the citation check
 
 ### Task 5 (chunk 6): API
 
@@ -75,19 +75,19 @@
 
 **Produces:** `POST /chat` (server-sent events), `GET /search`, `GET /articles`, `GET /articles/{series}/{number}`, `GET /health`
 
-- [ ] Test each endpoint, including input limits, unknown articles and an unavailable model
+- [x] Test each endpoint, including input limits, unknown articles and an unavailable model
 
 ### Task 6 (chunk 7): Web app
 
 **Files:** `web/`
 
-- [ ] Study both reference sites and write `docs/design/visual-direction.md`: theme, type, layout and motion, with our own fonts and colours
-- [ ] Build the start, answer and browse screens in both languages
-- [ ] Check with Playwright: ask, open a citation, answer a follow-up, browse, switch language, phone size, keyboard use, error state
+- [x] Study both reference sites and write `docs/design/visual-direction.md`: theme, type, layout and motion, with our own fonts and colours
+- [x] Build the start, answer and browse screens in both languages
+- [x] Check with Playwright: ask, open a citation, answer a follow-up, browse, switch language, phone size, keyboard use, error state
 
 ### Task 7 (chunk 8): Final evaluation and README
 
 **Files:** `eval/run.py`, `eval/results/`, `README.md`
 
-- [ ] Run the held-out questions once, after all tuning is finished
-- [ ] Publish the results, known weaknesses, screenshots and run instructions
+- [x] Run the held-out questions once, after all tuning is finished
+- [x] Publish the results, known weaknesses, screenshots and run instructions
