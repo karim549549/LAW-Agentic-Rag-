@@ -1,6 +1,6 @@
 # Egyptian Labour Law Assistant: design
 
-Status: draft, awaiting approval. Date: 2026-12-26.
+Status: approved 2026-12-26. Date: 2026-12-26.
 
 ## What we are building
 
@@ -104,9 +104,7 @@ One article is one chunk unless it is too long. Long articles split at numbered 
 
 ## Front end
 
-**Approval needed first:** the project owner confirms the reference site before anyone extracts its theme, fonts, layout or animations. No front-end work starts before that.
-
-Proposed references, not yet confirmed. We follow their patterns and do not copy their branding or assets:
+The project owner confirmed both references on 2026-12-26 and asked for them to be combined. Any different reference needs their confirmation before its theme, fonts, layout or animations are extracted. We follow their patterns and do not copy their branding or assets:
 
 - **[Perplexity](https://www.perplexity.ai):** how it works. A start page with one large search box, then an answer page with its sources.
 - **[Harvey](https://www.harvey.ai):** how it looks. A modern legal product with serif headings, a warm off-white background and near-black accents.
@@ -171,11 +169,10 @@ Each chunk is tested, reviewed and committed before the next starts.
 | 4 | Search | The four search setups are compared on the evaluation set |
 | 5 | Agent loop | It answers, asks and declines correctly in tests; invented citations are rejected |
 | 6 | API | Streaming, article endpoints and failure cases work |
-| 7 | Front end (starts after the reference site is confirmed) | Search, answer and article screens work in both languages, on desktop and phone |
+| 7 | Front end | Search, answer and article screens work in both languages, on desktop and phone |
 | 8 | Final evaluation and README | Held-back results are published with known weaknesses |
 | 9 | Live demo (optional) | The hosted version passes its own evaluation run |
 
 ## Needed from the project owner
 
-1. A check of the expected articles in the evaluation set, ideally with someone who knows labour law.
-2. Confirmation of the front-end reference site.
+A check of the expected articles in the evaluation set, ideally with someone who knows labour law.
