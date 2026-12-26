@@ -9,3 +9,5 @@
 - SHA-256: 4e6dd6d27d1680dc36aa8767539aa24277306831f73eca3e0b0b08a4e96a62c0
 
 Known extraction problem: plain text extraction reverses some numbers. Page 57 prints 85% and 75%, but extraction returns 58% and 57%.
+
+`api/src/labour_law/pdf_text.py` corrects this by using character positions.

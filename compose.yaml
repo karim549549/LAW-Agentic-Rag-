@@ -1,0 +1,21 @@
+name: labour-law
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: labour_law
+      POSTGRES_PASSWORD: labour_law # local development only
+      POSTGRES_DB: labour_law
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labour_law"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db:
