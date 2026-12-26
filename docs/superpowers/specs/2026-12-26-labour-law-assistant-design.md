@@ -1,0 +1,173 @@
+# Egyptian Labour Law Assistant: design
+
+Status: draft, awaiting approval. Date: 2026-12-26.
+
+## What we are building
+
+A web assistant that answers questions about Egyptian labour law in Arabic or English. Each answer shows the exact article it relies on. If the answer depends on something the person has not said, the assistant asks. If the law it holds does not cover the question, it says so.
+
+Example:
+
+> **User:** My employer ended my contract. What am I owed?
+>
+> **Assistant:** Is your contract for a fixed period or open-ended, and how long have you worked there?
+
+The project is a public portfolio piece. It has to work, be measured honestly, and be explainable line by line.
+
+## Goals
+
+1. Every legal claim in an answer cites at least one article, and the reader can open that article's full Arabic text beside the answer.
+2. Article text shown to the user comes from the database, never from the model.
+3. The assistant asks for a missing fact when that fact changes the answer.
+4. Retrieval and answer quality are measured on a fixed question set, with results published in the README.
+5. The whole system runs locally with open models and no paid services.
+
+## Not in the first version
+
+- Labour Law 12 of 2003, ministerial decrees, social insurance law and court rulings
+- Calculating amounts owed
+- User accounts, saved history, document upload
+- Fine-tuning a model
+
+The assistant gives legal information, not legal advice, and the interface says so.
+
+## Constraints
+
+- **Hardware:** 8 GB GPU memory, about 24 GB RAM. This suits a chat model of roughly 8B parameters at 4-bit precision.
+- **Law:** Labour Law 14 of 2025, in force from 1 September 2025, replacing Law 12 of 2003.
+- **Source text:** the Arabic Wikisource page must not be used as the source. It shortens some articles with "…" (71 and 82–84, for example) and has no headings for articles 72–80 and 200. We need a copy of the Official Gazette text (issue 18, 3 May 2025).
+- **Two numbering series:** the promulgation articles (First, Second, …) are separate from the numbered articles of the law. Each article needs both a series and a number.
+
+## Approaches considered
+
+| Approach | Benefit | Cost |
+|---|---|---|
+| Fixed pipeline: search, then answer | Simplest and fastest | Cannot search again or choose to ask a question, so it is not agentic |
+| **Small agent loop written by us (proposed)** | Every step is visible, testable and easy to explain; limits are enforced in code | We write the loop and its state handling |
+| Agent framework such as LangGraph | Ready-made state and tracing | More to learn and debug, and it hides the part this project is meant to show |
+
+## How it works
+
+```text
+Next.js  ──►  FastAPI  ──►  Agent loop  ──►  Chat model (Ollama)
+                               │
+                               ├─ search_articles ─► Postgres: vector + keyword ─► reranker
+                               ├─ get_article ─────► Postgres
+                               ├─ ask_user
+                               └─ submit_answer ───► citation check
+```
+
+1. FastAPI receives the question and recent conversation.
+2. The model chooses one of the four tools. The loop allows at most five tool calls.
+3. `search_articles` runs a vector search and an Arabic keyword search, merges the rankings, and reranks the best candidates.
+4. `ask_user` ends the turn with one question.
+5. `submit_answer` returns claims, each with article identifiers.
+6. The citation check rejects any article that was not retrieved in this conversation. The model gets one retry, then the assistant says it could not give a supported answer.
+7. Progress and the final answer stream to the browser.
+
+The citation check proves that an article is real and was retrieved. It does not prove that the article supports the claim. The evaluation measures that separately.
+
+### Components
+
+| Part | Choice |
+|---|---|
+| Front end | Next.js, TypeScript, right-to-left and left-to-right layouts |
+| Back end | Python, FastAPI, managed with uv |
+| Database | PostgreSQL with pgvector |
+| Chat model | Qwen3 8B through Ollama as the first candidate, confirmed by a test in chunk 2 |
+| Embeddings | BGE-M3 |
+| Reranker | BGE-reranker-v2-m3 on the CPU, kept only if it improves results |
+
+Chat and embedding providers sit behind small interfaces, so a hosted demo can use different ones.
+
+### Data
+
+- **articles:** law, series, number, book/part/chapter, Arabic text, effective date, source page
+- **chunks:** article, text, normalised Arabic text for keyword search, embedding
+
+One article is one chunk unless it is too long. Long articles split at numbered clauses, and every piece still cites its article. The original text is stored unchanged; normalisation applies only to the search copy.
+
+### API
+
+- `POST /chat`: streams `status`, `question`, `answer` and `error` events
+- `GET /articles/{series}/{number}`: one article
+- `GET /articles`: contents tree
+- `GET /health`
+
+### When something fails
+
+- **Model or database unavailable:** a clear error with a retry button, never an answer without sources.
+- **Nothing relevant found:** the assistant says the loaded law does not cover it.
+- **Instructions hidden in a question:** the model has only the four tools, and all of them are read-only.
+
+## Front end
+
+Two public sites to follow for patterns, not to copy:
+
+- **[Judy.legal](https://www.judy.legal/docs/ai-chat):** legal research chat with clickable source cards under each answer.
+- **[legislation.gov.uk](https://www.legislation.gov.uk/ukpga/1996/18/contents):** a law's nested table of contents, with a page for each section.
+
+```text
+┌───────────────────────────┬──────────────────────┐
+│ Question                  │ Article 131          │
+│ Answer … [Art. 131]       │ Book › Part › Chapter│
+│ [source card] [card]      │ Full Arabic text     │
+│ Ask a question…           │ ‹ previous   next ›  │
+└───────────────────────────┴──────────────────────┘
+```
+
+The side panel is our addition. On a phone it opens as a sheet over the chat. The article number in the sketch is a placeholder.
+
+## Evaluation
+
+- About 60 questions, in Arabic and English, collected from public questions people actually ask. Personal details are removed.
+- The mix covers directly answerable questions, questions missing a fact, and questions the law does not cover.
+- The expected article for each question is checked by a person against the Gazette text.
+- 20 questions are held back and used only for final results.
+
+| Measure | What it tells us |
+|---|---|
+| Recall@5 and mean reciprocal rank | Whether search finds the right article |
+| Citation support, judged by a person | Whether the cited article backs the claim |
+| Clarification accuracy | Whether it asks when it should, and only then |
+| Refusal accuracy | Whether it declines uncovered questions |
+| Response time | Whether it is usable |
+
+We compare vector only, keyword only, hybrid, and hybrid with reranking. Targets are set after the first baseline. Published numbers are whatever we measure.
+
+## Repository and hosting
+
+One repository holds both parts: `web/`, `api/`, `eval/`, `data/` and `docs/`. Docker Compose runs it locally.
+
+A free live demo looks possible without splitting the repository, but is optional:
+
+| Part | Free option | Limit |
+|---|---|---|
+| Next.js and FastAPI | Vercel Hobby | FastAPI runs as a function, so no models can run inside it |
+| Database | Neon | 1 GB per project; includes pgvector |
+| Models | Cloudflare Workers AI | 10,000 units a day, roughly 12 questions with Qwen3.8 27B by our estimate |
+
+The estimate assumes 12,000 input and 1,200 output tokens per question. Hosted models differ from the local ones, so the demo needs its own evaluation run. The demo also needs a rate limit and a clear "daily limit reached" message.
+
+Not suitable: Hugging Face now needs a paid plan for Docker Spaces. Render's free service has 512 MB of memory, sleeps after 15 minutes, and deletes free databases after 30 days plus a grace period.
+
+## Build order
+
+Each chunk is tested, reviewed and committed before the next starts.
+
+| # | Chunk | Done when |
+|---|---|---|
+| 1 | Law text into the database | All 298 articles and the promulgation articles are present, with none shortened; a random sample matches the Gazette |
+| 2 | Model test | The chat model is chosen from measured Arabic tool-calling results on this GPU |
+| 3 | Evaluation set | Questions and expected articles are checked by a person |
+| 4 | Search | The four search setups are compared on the evaluation set |
+| 5 | Agent loop | It answers, asks and declines correctly in tests; invented citations are rejected |
+| 6 | API | Streaming, article endpoints and failure cases work |
+| 7 | Front end | Chat and article panel work in both languages, on desktop and phone |
+| 8 | Final evaluation and README | Held-back results are published with known weaknesses |
+| 9 | Live demo (optional) | The hosted version passes its own evaluation run |
+
+## Needed from the project owner
+
+1. A PDF of the Gazette text. Automated downloads from Manshurat and the ILO failed.
+2. A check of the expected articles in the evaluation set, ideally with someone who knows labour law.
