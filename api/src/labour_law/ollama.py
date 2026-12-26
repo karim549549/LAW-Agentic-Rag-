@@ -24,6 +24,7 @@ class ToolCall:
 class Reply:
     text: str
     tool_calls: list[ToolCall] = field(default_factory=list)
+    prompt_tokens: int = 0
 
 
 class ChatModel(Protocol):
@@ -58,7 +59,7 @@ class Ollama:
             ToolCall(c["function"]["name"], c["function"].get("arguments") or {})
             for c in message.get("tool_calls") or []
         ]
-        return Reply(message.get("content") or "", calls)
+        return Reply(message.get("content") or "", calls, body.get("prompt_eval_count", 0))
 
     async def embed(self, texts: list[str]) -> list[list[float]]:
         body = await self._post("/api/embed", {

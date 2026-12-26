@@ -116,3 +116,11 @@ def test_language():
     assert language_of("How long is probation?") == "en"
     assert language_of("هل ينفع أشتغل remote؟") == "ar"
     assert language_of("123") == "ar"
+
+
+async def test_articles_already_read_are_not_sent_twice():
+    _, model = await run(SEARCH, SEARCH, answer("90"))
+    tool_results = [m["content"] for m in model.shown[-1] if m["role"] == "tool"]
+    assert "نص المادة 90" in tool_results[0]
+    assert "نص المادة 90" not in tool_results[1]
+    assert "[id 90] already shown above" in tool_results[1]

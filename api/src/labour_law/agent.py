@@ -59,8 +59,9 @@ class Agent:
                     lookups += 1
                     yield Event("status", {"step": call.name, "detail": _lookup_text(call)})
                     hits = await self._look_up(call)
+                    result = _show(hits, seen)
                     seen |= {short_id(h): h for h in hits}
-                    history += _exchange(call, _show(hits))
+                    history += _exchange(call, result)
                     if hits:
                         yield Event("status", {"step": "read", "articles": [h.id for h in hits]})
                     continue
@@ -161,9 +162,13 @@ def _exchange(call: ToolCall, result: str) -> list[dict]:
     ]
 
 
-def _show(hits: list[Hit]) -> str:
+def _show(hits: list[Hit], seen: dict[str, Hit]) -> str:
+    """Articles as the model reads them. Ones it already has are not repeated, to save context."""
     if not hits:
         return "Nothing found."
     return "\n\n".join(
-        f"[id {short_id(h)}] {h.chapter or h.part or h.book or 'مواد الإصدار'}\n{h.text[:MAX_CHARS_PER_ARTICLE]}" for h in hits
+        f"[id {short_id(h)}] already shown above"
+        if short_id(h) in seen
+        else f"[id {short_id(h)}] {h.chapter or h.part or h.book or 'مواد الإصدار'}\n{h.text[:MAX_CHARS_PER_ARTICLE]}"
+        for h in hits
     )
