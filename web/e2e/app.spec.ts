@@ -87,6 +87,14 @@ test("Arabic text uses the Arabic fonts", async ({ page }) => {
   }
 });
 
+test("other sites cannot use the chat route", async ({ request }) => {
+  const data = JSON.stringify({ messages: [{ role: "user", content: "hi" }] });
+  const text = await request.post("/api/chat", { data, headers: { "Content-Type": "text/plain" } });
+  expect(text.status()).toBe(415);
+  const crossSite = await request.post("/api/chat", { data, headers: { "Content-Type": "application/json", "Sec-Fetch-Site": "cross-site" } });
+  expect(crossSite.status()).toBe(403);
+});
+
 for (const path of ["/ar", "/en", "/ar/law", "/en/law/law/131"]) {
   test(`${path} fits a phone`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });

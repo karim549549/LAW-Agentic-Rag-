@@ -56,14 +56,15 @@ Next.js  ──►  FastAPI  ──►  Agent loop  ──►  Chat model (Ollam
                                ├─ search_articles ─► Postgres: vector + keyword ─► reranker
                                ├─ get_article ─────► Postgres
                                ├─ ask_user
-                               └─ submit_answer ───► citation check
+                               ├─ submit_answer ───► citation check
+                               └─ not_covered
 ```
 
 1. FastAPI receives the question and recent conversation.
-2. The model chooses one of the four tools. The loop allows at most five tool calls.
+2. The model chooses one of the five tools. The loop allows at most five lookups.
 3. `search_articles` runs a vector search and an Arabic keyword search, merges the rankings, and reranks the best candidates.
 4. `ask_user` ends the turn with one question.
-5. `submit_answer` returns claims, each with article identifiers.
+5. `submit_answer` returns claims, each with article identifiers. `not_covered` ends the turn by saying the law does not settle the question.
 6. The citation check rejects any article that was not retrieved in this conversation. The model gets one retry, then the assistant says it could not give a supported answer.
 7. Progress and the final answer stream to the browser.
 
@@ -91,16 +92,17 @@ One article is one chunk unless it is too long. Long articles split at numbered 
 
 ### API
 
-- `POST /chat`: streams `status`, `question`, `answer` and `error` events
+- `POST /chat`: streams `status`, `question`, `answer`, `not_covered`, `unsupported` and `error` events
 - `GET /articles/{series}/{number}`: one article
-- `GET /articles`: contents tree
+- `GET /articles`: every article, in order
+- `GET /search?q=`: matching articles
 - `GET /health`
 
 ### When something fails
 
 - **Model or database unavailable:** a clear error with a retry button, never an answer without sources.
 - **Nothing relevant found:** the assistant says the loaded law does not cover it.
-- **Instructions hidden in a question:** the model has only the four tools, and all of them are read-only.
+- **Instructions hidden in a question:** the model has only the five tools, and all of them are read-only.
 
 ## Front end
 
@@ -126,15 +128,16 @@ The side panel is our addition. On a phone it opens as a sheet over the answer.
 
 ## Evaluation
 
-- About 60 questions, in Arabic and English, collected from public questions people actually ask. Personal details are removed.
+- About 60 questions, in Arabic and English, written by Claude Code in the style of everyday questions, with three taken from public pages.
 - The mix covers directly answerable questions, questions missing a fact, and questions the law does not cover.
-- The expected article for each question is checked by a person against the Gazette text.
+- Claude Code set the expected articles from the Gazette text. A check by a person is still open, and the published results say so.
 - 20 questions are held back and used only for final results.
 
 | Measure | What it tells us |
 |---|---|
 | Recall@5 and mean reciprocal rank | Whether search finds the right article |
-| Citation support, judged by a person | Whether the cited article backs the claim |
+| Expected article cited | Whether the answer rests on the right article |
+| Citation support, judged by a person | Whether the cited article backs the claim (not done yet) |
 | Clarification accuracy | Whether it asks when it should, and only then |
 | Refusal accuracy | Whether it declines uncovered questions |
 | Response time | Whether it is usable |
@@ -165,7 +168,7 @@ Each chunk is tested, reviewed and committed before the next starts.
 |---|---|---|
 | 1 | Law text into the database | All 298 articles and the promulgation articles are present, with none shortened; every number is checked against the page images, and a random sample of full articles matches the Gazette |
 | 2 | Model test | The chat model is chosen from measured Arabic tool-calling results on this GPU |
-| 3 | Evaluation set | Questions and expected articles are checked by a person |
+| 3 | Evaluation set | Questions and expected articles are in place, and who checked them is stated |
 | 4 | Search | The four search setups are compared on the evaluation set |
 | 5 | Agent loop | It answers, asks and declines correctly in tests; invented citations are rejected |
 | 6 | API | Streaming, article endpoints and failure cases work |
