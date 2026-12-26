@@ -100,7 +100,7 @@ def _sse(event: Event) -> str:
 
 @app.get("/search")
 async def search(request: Request, q: Annotated[str, Query(min_length=1, max_length=300)]) -> list[dict]:
-    return [as_dict(hit) for hit in await request.app.state.search.find(q, limit=10)]
+    return [as_dict(hit) for hit in await request.app.state.search.find(q, limit=10, mode="hybrid")]
 
 
 @app.get("/articles")

@@ -1,6 +1,6 @@
 """Compare ways of finding the right article, on the development questions.
 
-Usage: uv run --project api --with onnxruntime --with tokenizers --with huggingface_hub python eval/search_test.py [--rerank]
+Usage: uv run --project api --with onnxruntime --with "tokenizers<1" --with huggingface_hub python eval/search_test.py [--rerank]
 """
 
 import argparse

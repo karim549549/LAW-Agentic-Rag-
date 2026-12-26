@@ -23,8 +23,10 @@ class Script:
     def __init__(self, *replies):
         self.replies = list(replies)
         self.shown = []
+        self.strict = []
 
-    async def chat(self, messages, tools):
+    async def chat(self, messages, tools, strict=False):
+        self.strict.append(strict)
         self.shown.append(list(messages))
         reply = self.replies.pop(0)
         return reply if isinstance(reply, Reply) else Reply("", [ToolCall(*reply)])
@@ -59,7 +61,7 @@ async def test_article_ids_are_read_in_any_common_form(cited):
 async def test_promulgation_articles_are_not_confused_with_law_articles():
     events, _ = await run(SEARCH, answer("P13"))
     assert events[-1].data["claims"][0]["articles"] == ["promulgation:13"]
-    events, _ = await run(SEARCH, answer("13"), answer("13"))
+    events, _ = await run(SEARCH, answer("13"), answer("13"), answer("13"))
     assert events[-1].type == "unsupported"
 
 
@@ -69,21 +71,26 @@ async def test_unread_citation_is_rejected_then_corrected():
     assert "200" in model.shown[-1][-1]["content"]
 
 
-async def test_second_bad_citation_gives_no_answer():
-    events, _ = await run(SEARCH, answer("200"), answer("201"))
+async def test_repeated_bad_citation_gives_no_answer():
+    events, _ = await run(SEARCH, answer("200"), answer("201"), answer("201"))
     assert events[-1].type == "unsupported"
 
 
 @pytest.mark.parametrize("claims", [None, [], "text", [{}], [{"text": "x"}], [{"text": "x", "articles": []}], [None]])
 async def test_answers_without_citations_are_never_shown(claims):
     bad = ("submit_answer", {"claims": claims})
-    events, _ = await run(SEARCH, bad, bad)
+    events, _ = await run(SEARCH, bad, bad, bad)
     assert events[-1].type == "unsupported"
 
 
-async def test_answer_without_any_lookup_is_rejected():
-    events, _ = await run(answer("90"), answer("90"))
-    assert events[-1].type == "unsupported"
+async def test_first_search_uses_the_words_of_the_whole_conversation():
+    model = Script(answer("90"))
+    messages = [Message("user", "كم مدة الإخطار؟"), Message("assistant", "كم سنة عملت؟"), Message("user", "12 سنة")]
+    events = [e async for e in Agent(model, Articles()).run(messages)]
+    [search] = model.shown[0][-2]["tool_calls"]
+    assert search["function"]["arguments"] == {"query": "كم مدة الإخطار؟ 12 سنة"}
+    assert "نص المادة 90" in model.shown[0][-1]["content"]
+    assert events[-1].type == "answer"
 
 
 async def test_question_and_decline():
@@ -100,9 +107,10 @@ async def test_lookups_are_limited():
 
 
 async def test_plain_text_reply_is_not_shown():
-    events, _ = await run(Reply("ثلاثة أشهر"), SEARCH, answer("90"))
+    events, model = await run(Reply("ثلاثة أشهر"), answer("90"))
     assert events[-1].type == "answer"
-    events, _ = await run(Reply("ثلاثة أشهر"), Reply("ثلاثة أشهر"))
+    assert model.strict == [False, True]  # the retry enforces the format
+    events, _ = await run(*[Reply("ثلاثة أشهر")] * 3)
     assert events[-1].type == "unsupported"
 
 

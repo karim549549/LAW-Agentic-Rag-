@@ -56,7 +56,7 @@ class Search:
         self._pool = pool
         self._embedder = embedder
 
-    async def find(self, query: str, limit: int = 6, mode: str = "hybrid") -> list[Hit]:
+    async def find(self, query: str, limit: int = 6, mode: str = "vector") -> list[Hit]:
         plain = normalise(query)
         if not plain:
             return []

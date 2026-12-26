@@ -11,8 +11,9 @@ from labour_law.prompts import LANGUAGES, SYSTEM, TOOLS
 from labour_law.search import Hit
 
 MAX_LOOKUPS = 5
-MAX_REJECTIONS = 1
+MAX_REJECTIONS = 2
 HITS_PER_SEARCH = 5
+MAX_FIRST_QUERY = 600  # characters
 MAX_CHARS_PER_ARTICLE = 1800
 
 ARTICLE_ID = re.compile(r"(P)?\s*(\d{1,3})", re.IGNORECASE)
@@ -46,11 +47,22 @@ class Agent:
             {"role": "system", "content": SYSTEM.format(language=LANGUAGES[language])},
             *({"role": m.role, "content": m.content} for m in messages),
         ]
-        seen: dict[str, Hit] = {}
-        lookups = rejections = 0
+        lookups, rejections = 1, 0  # the search below is the first lookup
+
+        # Always search with the user's own words first: small models often rewrite them into worse queries.
+        # A follow-up such as "12 years" means little alone, so earlier questions are included.
+        asked = " ".join(m.content for m in messages if m.role == "user")[-MAX_FIRST_QUERY:]
+        first = ToolCall("search_articles", {"query": asked})
+        yield Event("status", {"step": "search_articles", "detail": messages[-1].content[:200]})
+        hits = await self._articles.find(asked, limit=HITS_PER_SEARCH)
+        seen = {short_id(h): h for h in hits}
+        history += _exchange(first, _show(hits, {}))
+        if hits:
+            yield Event("status", {"step": "read", "articles": [h.id for h in hits]})
 
         while True:
-            reply = await self._model.chat(history, TOOLS)
+            # Small models sometimes write a tool call as plain text, so retries enforce the format.
+            reply = await self._model.chat(history, TOOLS, strict=rejections > 0)
             call = reply.tool_calls[0] if reply.tool_calls else None
             problem = None
 
@@ -82,7 +94,7 @@ class Agent:
                     })
                     return
             else:
-                problem = "Reply by calling exactly one of the tools, with all of its arguments."
+                problem = 'Reply with exactly one tool call as JSON: {"tool": name, "arguments": {...}}'
 
             if rejections == MAX_REJECTIONS:
                 yield Event("unsupported")

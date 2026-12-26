@@ -27,8 +27,8 @@ class Measured(Ollama):
 
     largest_prompt = 0
 
-    async def chat(self, messages: list[dict], tools: list[dict]) -> Reply:
-        reply = await super().chat(messages, tools)
+    async def chat(self, messages: list[dict], tools: list[dict], strict: bool = False) -> Reply:
+        reply = await super().chat(messages, tools, strict)
         self.largest_prompt = max(self.largest_prompt, reply.prompt_tokens)
         return reply
 
@@ -63,12 +63,13 @@ async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
     parser.add_argument("--split", choices=["dev", "held_out"], required=True)
+    parser.add_argument("--think", action="store_true", help="let the model reason before each step")
     parser.add_argument("--only", nargs="*", help="question ids, for a quick check")
     args = parser.parse_args()
 
     lines = (HERE / "questions.jsonl").read_text(encoding="utf-8").splitlines()
     questions = [q for q in map(json.loads, lines) if q["split"] == args.split and (not args.only or q["id"] in args.only)]
-    model = Measured(args.model)
+    model = Measured(args.model, think=args.think)
     with ConnectionPool(os.environ.get("DATABASE_URL", DEFAULT_URL), min_size=1, open=True) as pool:
         agent = Agent(model, Search(pool, model))
         await model.chat([{"role": "user", "content": "hi"}], [])  # load the model before timing anything
@@ -84,7 +85,7 @@ async def main() -> None:
         return f"{sum(r['correct'] for r in chosen)}/{len(chosen)}"
 
     summary = {
-        "model": args.model, "split": args.split, "correct": share(rows),
+        "model": args.model, "thinking": args.think, "split": args.split, "correct": share(rows),
         **{kind: share([r for r in rows if r["kind"] == kind]) for kind in EXPECTED_EVENT},
         **{lang: share([r for r in rows if r["language"] == lang]) for lang in ("ar", "en")},
         "median_seconds": statistics.median(r["seconds"] for r in rows),
@@ -93,7 +94,7 @@ async def main() -> None:
     }
     print(json.dumps(summary, indent=2))
     if not args.only:
-        name = f"{args.split}-{args.model.replace(':', '-')}.json"
+        name = f"{args.split}-{args.model.replace(':', '-')}{'-think' if args.think else ''}.json"
         report = json.dumps({"summary": summary, "questions": rows}, ensure_ascii=False, indent=1)
         (HERE / "results" / name).write_text(report + "\n", encoding="utf-8", newline="\n")
 
