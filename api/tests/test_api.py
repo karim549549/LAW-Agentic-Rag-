@@ -111,3 +111,15 @@ def test_bad_questions_are_refused(client):
     assert ask(client, "س" * 2001).status_code == 422
     assert ask(client, "سؤال", "إجابة").status_code == 422
     assert client.post("/chat", json={"messages": []}).status_code == 422
+
+
+def test_only_the_web_app_may_ask_from_a_browser(client):
+    client.app.state.agent = FakeAgent(Event("not_covered", {"text": "x"}))
+    preflight = {"Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"}
+    ours = client.options("/chat", headers={"Origin": "http://127.0.0.1:3000", **preflight})
+    other = client.options("/chat", headers={"Origin": "https://example.com", **preflight})
+    assert ours.headers["access-control-allow-origin"] == "http://127.0.0.1:3000"
+    assert other.status_code == 400
+    # A browser sends plain text to any site without asking first, so it must not be read as JSON.
+    body = '{"messages": [{"role": "user", "content": "hi"}]}'
+    assert client.post("/chat", content=body, headers={"Content-Type": "text/plain"}).status_code == 422

@@ -9,7 +9,9 @@ import { ArticleSheet } from "./article-sheet";
 import { AskBox } from "./ask-box";
 import { LawMap } from "./law-map";
 
-export function Conversation({ lang, first, sections }: { lang: Lang; first: string; sections: Section[] }) {
+type Props = { lang: Lang; first: string; sections: Section[]; apiUrl: string };
+
+export function Conversation({ lang, first, sections, apiUrl }: Props) {
   const t = text[lang];
   const [turns, setTurns] = useState<Turn[]>([]);
   const [open, setOpen] = useState<Article | null>(null);
@@ -32,7 +34,7 @@ export function Conversation({ lang, first, sections }: { lang: Lang; first: str
     };
     show();
     try {
-      for await (const event of streamAnswer(before, question, controller.signal)) {
+      for await (const event of streamAnswer(apiUrl, before, question, controller.signal)) {
         if (event.type !== "status") {
           if (event.type === "answer" && window.matchMedia("(min-width: 61rem)").matches) setOpen(event.articles[0]);
           return show(event);
@@ -44,7 +46,7 @@ export function Conversation({ lang, first, sections }: { lang: Lang; first: str
     } catch {
       show(controller.signal.aborted ? { type: "stopped" } : { type: "error", code: "unavailable" });
     }
-  }, [storageKey]);
+  }, [apiUrl, storageKey]);
 
   useEffect(() => {
     // Wait a tick so that React's development double mount sends one question, not two.

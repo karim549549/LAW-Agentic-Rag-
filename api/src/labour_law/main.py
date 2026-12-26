@@ -10,6 +10,7 @@ from typing import Annotated, Literal
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Path, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from psycopg_pool import ConnectionPool, PoolTimeout
 from pydantic import BaseModel, Field
@@ -20,6 +21,7 @@ from labour_law.ollama import ModelUnavailable, Ollama
 from labour_law.search import Search
 
 CHAT_MODEL = os.environ.get("CHAT_MODEL", "qwen3:8b")
+WEB_ORIGINS = os.environ.get("WEB_ORIGINS", "http://127.0.0.1:3000,http://localhost:3000").split(",")
 TURN_TIMEOUT = 240  # seconds
 UNAVAILABLE = (ModelUnavailable, psycopg.OperationalError, PoolTimeout)
 
@@ -51,6 +53,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Egyptian Labour Law Assistant", lifespan=lifespan)
+# Only our web app may call this from a browser. FastAPI also refuses bodies that are not sent as JSON,
+# so another site cannot avoid this check by posting a plain form.
+app.add_middleware(CORSMiddleware, allow_origins=WEB_ORIGINS, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 
 async def unavailable(request: Request, error: Exception) -> JSONResponse:

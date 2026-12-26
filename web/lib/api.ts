@@ -1,7 +1,9 @@
 import "server-only";
 import type { Article } from "./law";
 
-export const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
+/** Where this server reaches FastAPI, and where the reader's browser does. They differ inside Docker. */
+const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
+export const PUBLIC_API_URL = process.env.PUBLIC_API_URL ?? API_URL;
 
 async function get<T>(path: string): Promise<T | null> {
   const response = await fetch(`${API_URL}${path}`, { cache: "no-store" });

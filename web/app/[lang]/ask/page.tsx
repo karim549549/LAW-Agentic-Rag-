@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Conversation } from "@/components/conversation";
-import { getArticles } from "@/lib/api";
+import { getArticles, PUBLIC_API_URL } from "@/lib/api";
 import { type Lang } from "@/lib/i18n";
 import { sections } from "@/lib/law";
 
@@ -18,5 +18,5 @@ export default async function Ask(props: Props) {
   const q = await question(props);
   if (!q) redirect(`/${lang}`);
   const articles = await getArticles().catch(() => []);
-  return <Conversation key={q} lang={lang} first={q} sections={sections(articles)} />;
+  return <Conversation key={q} lang={lang} first={q} sections={sections(articles)} apiUrl={PUBLIC_API_URL} />;
 }

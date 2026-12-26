@@ -25,8 +25,10 @@ export function toMessages(turns: Turn[], question: string) {
   return [...messages.slice(-10), { role: "user", content: question }];
 }
 
-export async function* streamAnswer(turns: Turn[], question: string, signal: AbortSignal): AsyncGenerator<ServerEvent> {
-  const response = await fetch("/api/chat", {
+export async function* streamAnswer(
+  apiUrl: string, turns: Turn[], question: string, signal: AbortSignal,
+): AsyncGenerator<ServerEvent> {
+  const response = await fetch(`${apiUrl}/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ messages: toMessages(turns, question) }),

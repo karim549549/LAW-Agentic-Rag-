@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+import sys
 
 import psycopg
 
@@ -37,10 +38,19 @@ async def index(conn: psycopg.Connection, embedder: Embedder) -> int:
     return len(pieces)
 
 
+def is_filled(conn: psycopg.Connection) -> bool:
+    if conn.execute("SELECT to_regclass('chunks')").fetchone()[0] is None:
+        return False
+    return conn.execute("SELECT EXISTS (SELECT 1 FROM chunks WHERE law = %s)", (LAW,)).fetchone()[0]
+
+
 async def main() -> None:
     ollama = Ollama(chat_model="")
     try:
         with psycopg.connect(os.environ.get("DATABASE_URL", DEFAULT_URL)) as conn:
+            if "--if-empty" in sys.argv and is_filled(conn):
+                print("The search index is already filled")
+                return
             print(f"Indexed {await index(conn, ollama)} chunks")
     finally:
         await ollama.close()
