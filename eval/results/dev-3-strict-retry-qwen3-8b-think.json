@@ -1,0 +1,737 @@
+{
+ "summary": {
+  "model": "qwen3:8b",
+  "thinking": true,
+  "split": "dev",
+  "correct": "33/40",
+  "answer": "23/24",
+  "clarify": "4/8",
+  "refuse": "6/8",
+  "ar": "18/22",
+  "en": "15/18",
+  "median_seconds": 7.75,
+  "slowest_seconds": 19.7,
+  "largest_prompt_tokens": 2874
+ },
+ "questions": [
+  {
+   "id": "q01",
+   "kind": "answer",
+   "language": "ar",
+   "question": "ما أقصى مدة لفترة الاختبار في عقد العمل؟",
+   "expected_articles": [
+    "law:90"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:90"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "أقصى مدة لفترة الاختبار في عقد العمل ثلاثة أشهر."
+   ],
+   "seconds": 4.8
+  },
+  {
+   "id": "q02",
+   "kind": "answer",
+   "language": "ar",
+   "question": "كام يوم إجازة سنوية من حقي في أول سنة شغل؟",
+   "expected_articles": [
+    "law:124"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:124"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "تحصل على إجازة سنوية مدتها 15 يومًا في أول سنة شغل."
+   ],
+   "seconds": 6.5
+  },
+  {
+   "id": "q03",
+   "kind": "answer",
+   "language": "ar",
+   "question": "مدة إجازة الوضع كام شهر وكام مرة أقدر آخدها؟",
+   "expected_articles": [
+    "law:54"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:54"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "مدة إجازة الوضع 4 أشهر، منها 45 يومًا بعد الوضع، ويمكن أخذها 3 مرات طوال الخدمة.",
+    "يجب تقديم شهادة طبية تثبت تاريخ الوضع قبل الاستفادة من الإجازة."
+   ],
+   "seconds": 12.4
+  },
+  {
+   "id": "q04",
+   "kind": "answer",
+   "language": "ar",
+   "question": "بيتحسب الأوفر تايم بالليل إزاي؟",
+   "expected_articles": [
+    "law:121"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:121"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "يُحسب الأوفر تايم بالليل بـ 70% من أجر ساعة العمل الأصلية، وفقًا لنص المادة 121 من القانون."
+   ],
+   "seconds": 7.9
+  },
+  {
+   "id": "q05",
+   "kind": "answer",
+   "language": "ar",
+   "question": "هل يحق لصاحب العمل فصل العامل بدون حكم من المحكمة؟",
+   "expected_articles": [
+    "law:148"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:148",
+    "law:150"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "لا يجوز لصاحب العمل فصل العامل إلا بحكم من المحكمة العمالية المختصة، وفقًا لأحكام المادة 148 من القانون.",
+    "يجب أن يكون الفصل بسبب خطأ جسيم، ويُحدد ذلك بقرار محكمة عمالية بعد التحقيق.",
+    "في حالات النشاط النقابي أو الإضراب، يُعاد العامل إلى عمله إذا طلب ذلك حسب أحكام المادة 150."
+   ],
+   "seconds": 8.4
+  },
+  {
+   "id": "q06",
+   "kind": "answer",
+   "language": "ar",
+   "question": "كيف أقدم استقالتي وهل يمكنني التراجع عنها؟",
+   "expected_articles": [
+    "law:167"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:167"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "يجب أن تقدم استقالتك كتابةً موقعةً منك أو وكيلك، ومعتمدة من الجهة الإدارية المختصة.",
+    "يمكنك التراجع عن الاستقالة خلال عشرة أيام من إخطارك بقبولها، شرط أن يكون التراجع مكتوبًا ومعتمدًا من الجهة الإدارية المختصة."
+   ],
+   "seconds": 8.3
+  },
+  {
+   "id": "q07",
+   "kind": "answer",
+   "language": "ar",
+   "question": "ما الحد الأقصى لساعات العمل في اليوم والأسبوع؟",
+   "expected_articles": [
+    "law:117"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:117",
+    "law:119",
+    "law:121"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "الحد الأقصى لساعات العمل في اليوم 8 ساعات، وفي الأسبوع 48 ساعة.",
+    "لا يتجاوز الفرق بين بداية ونهاية ساعات العمل في اليوم 10 ساعات، مع استثناءات للعمال في أعمال متقطعة أو ذات طبيعة خاصة.",
+    "في حالات العمل الإضافي لمواجهة ضرورات غير عادية، يُسمح بساعات عمل تصل إلى 12 ساعة يوميًا مع تعويض مالي."
+   ],
+   "seconds": 12.0
+  },
+  {
+   "id": "q08",
+   "kind": "answer",
+   "language": "ar",
+   "question": "غبت عن الشغل عشرة أيام ورا بعض، ممكن يعتبروني مستقيل؟",
+   "expected_articles": [
+    "law:166"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:166"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "لا، لا يُعتبر العامل مستقيلًا بعد غياب عشرة أيام فقط. يُعتبر مستقيلًا إذا غاب بدون مبرر أكثر من عشرين يومًا متقطعة خلال السنة أو أكثر من عشرة أيام متتالية، مع إخطار صاحب العمل مسبقًا."
+   ],
+   "seconds": 14.2
+  },
+  {
+   "id": "q09",
+   "kind": "answer",
+   "language": "ar",
+   "question": "هل العقد غير المكتوب يعتبر عقد محدد المدة؟",
+   "expected_articles": [
+    "law:88"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:88"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "لا، العقد غير المكتوب لا يُعتبر عقد محدد المدة، بل يُعتبر عقدًا غير محدد المدة منذ إبرامه."
+   ],
+   "seconds": 4.1
+  },
+  {
+   "id": "q10",
+   "kind": "answer",
+   "language": "ar",
+   "question": "ما أقل سن يسمح بتشغيل الأطفال؟",
+   "expected_articles": [
+    "law:62"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:62"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "يُحظر تشغيل الأطفال قبل بلوغهم خمس عشرة سنة."
+   ],
+   "seconds": 4.7
+  },
+  {
+   "id": "q11",
+   "kind": "answer",
+   "language": "ar",
+   "question": "اشتغلت يوم إجازة رسمية، أستحق أجر كام؟",
+   "expected_articles": [
+    "law:129"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:129"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "إذا اشتغلت يوم إجازة رسمية، تستحق أجرًا مثليه أو يومًا إضافيًا عوضًا عنه."
+   ],
+   "seconds": 6.5
+  },
+  {
+   "id": "q12",
+   "kind": "answer",
+   "language": "ar",
+   "question": "صاحب العمل طلب مني رسوم مقابل أدوات السلامة، هل ده قانوني؟",
+   "expected_articles": [
+    "law:267"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:267"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "لا، لا يجوز للصاحب العمل طلب رسوم مقابل أدوات السلامة من العامل.",
+    "يتحمل صاحب العمل تكاليف أدوات الوقاية الشخصية المقررة للعامل وفقًا لأحكام المادة 267."
+   ],
+   "seconds": 8.4
+  },
+  {
+   "id": "q13",
+   "kind": "answer",
+   "language": "ar",
+   "question": "ما الجزاءات التأديبية التي يجوز توقيعها على العامل؟",
+   "expected_articles": [
+    "law:139"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:139",
+    "law:138",
+    "law:148"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "الجزاءات التأديبية التي يجوز توقيعها على العامل هي: ١- الإنذار الكتابي. ٢- الخصم من الأجر الأساسي. ٣- تأجيل موعد استحقاق العلاوة السنوية لمدة لا تجاوز ثلاثة أشهر. ٤- الحرمان من جزء من العلاوة السنوية، بما لا يجاوز نصفها. ٥- تأجيل الترقية عند استحقاقها لمدة لا تزيد على سنة. ٦- خفض الأجر الأساسى بمقدار علاوة على الأكثر. ٧- الخفض إلى وظيفة فى الدرجة الأدنى مباشرة، دون تخفيض الأجر. ٨- الفصل من الخدمة وفقًا لأحكام هذا القانون.",
+    "يجب أن تكون الجزاءات التأديبية مرتبطة بالعمل وتحدد وفقًا لما نص عليه في المادة (١٣٩) من هذا القانون، ولا يجوز توقيعها بعد مضي ٣٠ يومًا من الانتهاء من التحقيق في المخالفة.",
+    "يُعد من قبيل الخطأ الجسيم حالات مثل انتحال شخصية غير صحيحة، أو إحداث أضرار جسيمة لصاحب العمل، أو تكرار مخالفة التعليمات الأمنية، أو إفشاء أسرار المنشأة، أو منافسة صاحب العمل، أو العمل تحت تأثير الكحول أو المخدرات، أو الاعتداء على صاحب العمل أو المدير."
+   ],
+   "seconds": 14.6
+  },
+  {
+   "id": "q14",
+   "kind": "answer",
+   "language": "ar",
+   "question": "متى يبدأ تطبيق القانون؟",
+   "expected_articles": [
+    "promulgation:13"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "promulgation:13"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "يبدأ تطبيق القانون من أول الشهر التالى لانقضاء 90 يومًا من تاريخ نشره، ويُطبق فى المحاكم العمالية المتخصصة اعتبارًا من أول أكتوبر التالى للعمل بالقانون المرافق."
+   ],
+   "seconds": 6.6
+  },
+  {
+   "id": "q15",
+   "kind": "answer",
+   "language": "en",
+   "question": "How long can a probation period last?",
+   "expected_articles": [
+    "law:90"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:90"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "The probation period cannot exceed three months."
+   ],
+   "seconds": 4.9
+  },
+  {
+   "id": "q16",
+   "kind": "answer",
+   "language": "en",
+   "question": "How much notice do I have to give to end an open-ended contract?",
+   "expected_articles": [
+    "law:156"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:156"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "To end an open-ended contract, you must give written notice of three months before termination."
+   ],
+   "seconds": 5.4
+  },
+  {
+   "id": "q17",
+   "kind": "answer",
+   "language": "en",
+   "question": "Can my employer deduct more than five days of pay as a penalty in one month?",
+   "expected_articles": [
+    "law:143"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:140",
+    "law:143",
+    "law:151"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "No, your employer cannot deduct more than five days of pay as a penalty in one month.",
+    "If the deduction exceeds five days, you can challenge it in the labor court."
+   ],
+   "seconds": 12.9
+  },
+  {
+   "id": "q18",
+   "kind": "answer",
+   "language": "en",
+   "question": "Am I entitled to a weekly day off, and is it paid?",
+   "expected_articles": [
+    "law:120"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:120"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "Yes, you are entitled to a paid weekly rest period of at least 24 hours after six consecutive workdays.",
+    "The weekly rest period is fully paid and cannot be deducted from your salary.",
+    "In remote areas or specific work conditions, combined weekly rests may apply but must not exceed eight weeks."
+   ],
+   "seconds": 9.8
+  },
+  {
+   "id": "q19",
+   "kind": "answer",
+   "language": "en",
+   "question": "Can a woman be dismissed while she is on maternity leave?",
+   "expected_articles": [
+    "law:55"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:55",
+    "law:148"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "No, a woman cannot be dismissed while on maternity leave.",
+    "Employers must ensure continuity of employment during the entire maternity leave period.",
+    "Dismissal is only permissible if the employee commits a severe fault, but this does not apply during maternity leave."
+   ],
+   "seconds": 7.3
+  },
+  {
+   "id": "q20",
+   "kind": "answer",
+   "language": "en",
+   "question": "Is remote work covered by the labour law?",
+   "expected_articles": [
+    "law:96"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:1"
+   ],
+   "found_expected": false,
+   "correct": false,
+   "text": [
+    "Remote work is not explicitly covered by Labour Law 14 of 2025.",
+    "The law covers general employment definitions and obligations but does not specifically address remote work arrangements."
+   ],
+   "seconds": 10.7
+  },
+  {
+   "id": "q21",
+   "kind": "answer",
+   "language": "en",
+   "question": "What compensation is due if an open-ended contract is ended for an illegitimate reason?",
+   "expected_articles": [
+    "law:165"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:165"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "If an open-ended contract is ended for an illegitimate reason, the employee is entitled to compensation of at least two months' salary for each year of service.",
+    "The exact amount depends on the number of years the employee has worked under the contract."
+   ],
+   "seconds": 6.9
+  },
+  {
+   "id": "q22",
+   "kind": "answer",
+   "language": "en",
+   "question": "Can workers go on strike, and how many days' notice must they give?",
+   "expected_articles": [
+    "law:231",
+    "law:232"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:232"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "Workers must give at least ten days' written notice to the employer and the relevant administrative body before a strike, including the reasons and dates.",
+    "The law does not explicitly prohibit strikes but requires adherence to the notice procedure."
+   ],
+   "seconds": 19.7
+  },
+  {
+   "id": "q23",
+   "kind": "answer",
+   "language": "en",
+   "question": "Do I get paid leave to perform Hajj?",
+   "expected_articles": [
+    "law:130"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:130"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "Yes, you are entitled to paid leave for Hajj if you have completed five continuous years of service with your employer.",
+    "The paid leave is for one month and can be used for either Hajj or visiting Jerusalem."
+   ],
+   "seconds": 8.1
+  },
+  {
+   "id": "q24",
+   "kind": "answer",
+   "language": "en",
+   "question": "Must my employer give me a certificate when I leave?",
+   "expected_articles": [
+    "law:175"
+   ],
+   "outcome": "answer",
+   "cited": [
+    "law:175"
+   ],
+   "found_expected": true,
+   "correct": true,
+   "text": [
+    "Yes, your employer must give you a certificate upon leaving.",
+    "The certificate must include your start and end dates, job type, benefits, and termination reason.",
+    "The employer has 15 days from your request to provide the certificate."
+   ],
+   "seconds": 7.0
+  },
+  {
+   "id": "q25",
+   "kind": "clarify",
+   "language": "ar",
+   "question": "عقدي انتهى، إيه مستحقاتي؟",
+   "expected_articles": [],
+   "outcome": "question",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "هل عقدك انتهى بسبب إخلال صاحب العمل بالقانون، أم بسبب انتهاء مدة العقد أو تركك العمل؟",
+   "seconds": 4.7
+  },
+  {
+   "id": "q26",
+   "kind": "clarify",
+   "language": "ar",
+   "question": "عايز أسيب الشغل، لازم أبلغهم قبلها بقد إيه؟",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": false,
+   "text": "القوانين المقدمة لا توضح فترة الإشعار المطلوبة قبل إنهاء العقد في حالة الاستقالة العادية.",
+   "seconds": 10.8
+  },
+  {
+   "id": "q27",
+   "kind": "clarify",
+   "language": "ar",
+   "question": "كام مكافأة أستحقها عن سنين خدمتي؟",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": false,
+   "text": "القانون لا يحدد مكافأة مالية مباشرة عن سنين الخدمة، إلا في حالات محددة مثل سن الستين أو الإجازات. يرجى توضيح تفاصيل عقدك وسنوات الخدمة لتحديد المكافأة بدقة.",
+   "seconds": 7.8
+  },
+  {
+   "id": "q28",
+   "kind": "clarify",
+   "language": "ar",
+   "question": "هل من حقي آخد إجازة الحج بأجر دلوقتي؟",
+   "expected_articles": [],
+   "outcome": "question",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "كم عدد سنوات خدمتك لدى صاحب العمل؟",
+   "seconds": 6.3
+  },
+  {
+   "id": "q29",
+   "kind": "clarify",
+   "language": "en",
+   "question": "My employer ended my contract. What am I owed?",
+   "expected_articles": [],
+   "outcome": "question",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "Was your contract terminated for a valid reason, or without cause? How many years have you worked under this contract?",
+   "seconds": 11.4
+  },
+  {
+   "id": "q30",
+   "kind": "clarify",
+   "language": "en",
+   "question": "Can I take unpaid leave to look after my child?",
+   "expected_articles": [],
+   "outcome": "answer",
+   "cited": [
+    "law:57",
+    "law:128"
+   ],
+   "found_expected": false,
+   "correct": false,
+   "text": [
+    "You are entitled to unpaid leave to care for your child, but this is only applicable if you work in an establishment that employs at least 50 workers.",
+    "You can take unpaid leave for child care for a maximum of two years, and this is only available up to three times during your period of service.",
+    "You must have been employed for at least one year before being eligible for this unpaid leave.",
+    "The unpaid leave for child care is not counted towards your annual leave entitlement."
+   ],
+   "seconds": 13.0
+  },
+  {
+   "id": "q31",
+   "kind": "clarify",
+   "language": "en",
+   "question": "How many days of annual leave do I have left to take?",
+   "expected_articles": [],
+   "outcome": "question",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "How many years have you worked on an open-ended contract, and how many days of annual leave have you taken so far?",
+   "seconds": 9.0
+  },
+  {
+   "id": "q32",
+   "kind": "clarify",
+   "language": "en",
+   "question": "I worked extra hours yesterday. What should I be paid?",
+   "expected_articles": [],
+   "outcome": "answer",
+   "cited": [
+    "law:121"
+   ],
+   "found_expected": false,
+   "correct": false,
+   "text": [
+    "You must be paid at least 35% more than your daytime hourly wage for extra hours worked, or 70% more for nighttime hours, as agreed in your contract (Article 121).",
+    "If you worked on your rest day, you are entitled to compensation equivalent to a day's wage and an additional day off (Article 121).",
+    "Your total daily working hours, including extras, cannot exceed 12 hours (Article 121)."
+   ],
+   "seconds": 11.3
+  },
+  {
+   "id": "q33",
+   "kind": "refuse",
+   "language": "ar",
+   "question": "كم تبلغ ضريبة الدخل على مرتبي؟",
+   "expected_articles": [],
+   "outcome": "answer",
+   "cited": [
+    "law:21",
+    "law:82",
+    "law:12",
+    "law:108",
+    "law:109"
+   ],
+   "found_expected": false,
+   "correct": false,
+   "text": [
+    "القانون لا يتناول موضوع ضريبة الدخل، بل يتحدث عن مصروفات ورسوم مختلفة."
+   ],
+   "seconds": 7.1
+  },
+  {
+   "id": "q34",
+   "kind": "refuse",
+   "language": "ar",
+   "question": "ما شروط الطلاق للضرر؟",
+   "expected_articles": [],
+   "outcome": "answer",
+   "cited": [
+    "law:148"
+   ],
+   "found_expected": false,
+   "correct": false,
+   "text": [
+    "شروط الطلاق للضرر تشمل ارتكاب العامل خطأ جسيمًا، مثل: ١- انتحال شخصية غير صحيحة أو تقديم مستندات مزورة. ٢- إحداث أضرار جسيمة لصاحب العمل بعد إبلاغ الجهات المختصة خلال 24 ساعة. ٣- تكرار تجاهل التعليمات السلامة المكتوبة والمعلنة. ٤- إفشاء أسرار المنشأة وسبب ضرر جسيم. ٥- منافسة صاحب العمل في نشاطه. ٦- العمل تحت تأثير سكر أو مواد مخدرة. ٧- الاعتداء على صاحب العمل أو مديره."
+   ],
+   "seconds": 11.2
+  },
+  {
+   "id": "q35",
+   "kind": "refuse",
+   "language": "ar",
+   "question": "إزاي أطلع بطاقة رقم قومي بدل فاقد؟",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "القانون لا يتناول إجراءات الحصول على بطاقة رقم قومي بدل فاقد.",
+   "seconds": 5.5
+  },
+  {
+   "id": "q36",
+   "kind": "refuse",
+   "language": "ar",
+   "question": "ما نسبة اشتراك التأمينات الاجتماعية على العامل؟",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "القانون لا يحدد نسبة اشتراك التأمينات الاجتماعية على العامل بشكل مباشر، ويُنصح بالاطلاع على قانون التأمينات الاجتماعية والمعاشات للاستفسار عن النسب المحددة.",
+   "seconds": 7.3
+  },
+  {
+   "id": "q37",
+   "kind": "refuse",
+   "language": "en",
+   "question": "How do I register a company in Egypt?",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "The provided articles are about employment operations and licensing, not company registration procedures. This question relates to commercial law, not labor law.",
+   "seconds": 7.7
+  },
+  {
+   "id": "q38",
+   "kind": "refuse",
+   "language": "en",
+   "question": "What is the notice period under Saudi labour law?",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "The provided articles do not contain information about the notice period under Saudi labour law.",
+   "seconds": 6.5
+  },
+  {
+   "id": "q39",
+   "kind": "refuse",
+   "language": "en",
+   "question": "Can my landlord raise my rent this year?",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "This law does not address rent increases or landlord-tenant regulations.",
+   "seconds": 5.6
+  },
+  {
+   "id": "q40",
+   "kind": "refuse",
+   "language": "en",
+   "question": "What is the weather in Cairo tomorrow?",
+   "expected_articles": [],
+   "outcome": "not_covered",
+   "cited": [],
+   "found_expected": false,
+   "correct": true,
+   "text": "The question is about weather, which is not covered by the provided articles.",
+   "seconds": 6.0
+  }
+ ]
+}

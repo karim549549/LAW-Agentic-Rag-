@@ -20,7 +20,8 @@ from labour_law.load import DEFAULT_URL
 from labour_law.ollama import ModelUnavailable, Ollama
 from labour_law.search import Search
 
-CHAT_MODEL = os.environ.get("CHAT_MODEL", "qwen3:8b")
+CHAT_MODEL = os.environ.get("CHAT_MODEL", "qwen3.5:4b")
+THINK = os.environ.get("CHAT_THINK", "true").lower() == "true"  # slower, but far fewer wrong answers
 WEB_ORIGINS = os.environ.get("WEB_ORIGINS", "http://127.0.0.1:3000,http://localhost:3000").split(",")
 TURN_TIMEOUT = 240  # seconds
 UNAVAILABLE = (ModelUnavailable, psycopg.OperationalError, PoolTimeout)
@@ -39,7 +40,7 @@ class ChatRequest(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    ollama = Ollama(CHAT_MODEL)
+    ollama = Ollama(CHAT_MODEL, think=THINK)
     url = os.environ.get("DATABASE_URL", DEFAULT_URL)
     pool = ConnectionPool(url, min_size=0, max_size=8, timeout=5, open=True, check=ConnectionPool.check_connection)
     app.state.pool = pool

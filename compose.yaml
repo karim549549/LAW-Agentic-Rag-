@@ -22,17 +22,20 @@ services:
     build: &api
       context: .
       dockerfile: api/Dockerfile
+    image: labour-law-api
     command: python -m labour_law.index --if-empty
     environment: &api-environment
       DATABASE_URL: postgresql://labour_law:labour_law@db:5432/labour_law
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
-      CHAT_MODEL: ${CHAT_MODEL:-qwen3:8b}
+      CHAT_MODEL: ${CHAT_MODEL:-qwen3.5:4b}
+      CHAT_THINK: ${CHAT_THINK:-true}
     extra_hosts: &hosts ["host.docker.internal:host-gateway"]
     depends_on:
       db: { condition: service_healthy }
 
   api:
     build: *api
+    image: labour-law-api
     environment: *api-environment
     extra_hosts: *hosts
     ports:

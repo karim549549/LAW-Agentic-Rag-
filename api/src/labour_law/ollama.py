@@ -55,7 +55,7 @@ class Ollama:
             "stream": False,
             "think": self.think and not strict,
             "keep_alive": "30m",
-            "options": {"temperature": 0, "seed": 1, "num_ctx": CONTEXT_TOKENS, "num_predict": 4000 if self.think else 1200},
+            "options": {"temperature": 0, "seed": 1, "num_ctx": CONTEXT_TOKENS, "num_predict": 2500 if self.think else 1200},
         })
         message = body["message"]
         if strict:
