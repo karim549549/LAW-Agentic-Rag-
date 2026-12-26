@@ -4,7 +4,7 @@ Status: draft, awaiting approval. Date: 2026-12-26.
 
 ## What we are building
 
-A web assistant that answers questions about Egyptian labour law in Arabic or English. Each answer shows the exact article it relies on. If the answer depends on something the person has not said, the assistant asks. If the law it holds does not cover the question, it says so.
+A web platform for searching Egyptian labour law and asking questions about it. It is built around one search box, like an AI search engine, and is not a messaging-style chat. It answers questions about Egyptian labour law in Arabic or English. Each answer shows the exact article it relies on. If the answer depends on something the person has not said, the assistant asks. If the law it holds does not cover the question, it says so.
 
 Example:
 
@@ -35,7 +35,7 @@ The assistant gives legal information, not legal advice, and the interface says 
 
 - **Hardware:** 8 GB GPU memory, about 24 GB RAM. This suits a chat model of roughly 8B parameters at 4-bit precision.
 - **Law:** Labour Law 14 of 2025, in force from 1 September 2025, replacing Law 12 of 2003.
-- **Source text:** the Arabic Wikisource page must not be used as the source. It shortens some articles with "…" (71 and 82–84, for example) and has no headings for articles 72–80 and 200. We need a copy of the Official Gazette text (issue 18, 3 May 2025).
+- **Source text:** the Official Gazette PDF (issue 18 supplement, 3 May 2025, 112 pages) from the Ministry of Labour, stored in `data/raw/`. Plain text extraction reverses some numbers: page 57 prints 85% and 75% but extracts as 58% and 57%. Extraction must correct this and be checked against the page images. The Arabic Wikisource copy is not a source, because it shortens some articles and lacks others.
 - **Two numbering series:** the promulgation articles (First, Second, …) are separate from the numbered articles of the law. Each article needs both a series and a number.
 
 ## Approaches considered
@@ -43,8 +43,10 @@ The assistant gives legal information, not legal advice, and the interface says 
 | Approach | Benefit | Cost |
 |---|---|---|
 | Fixed pipeline: search, then answer | Simplest and fastest | Cannot search again or choose to ask a question, so it is not agentic |
-| **Small agent loop written by us (proposed)** | Every step is visible, testable and easy to explain; limits are enforced in code | We write the loop and its state handling |
+| **Small agent loop written by us (chosen)** | Every step is visible, testable and easy to explain; limits are enforced in code | We write the loop and its state handling |
 | Agent framework such as LangGraph | Ready-made state and tracing | More to learn and debug, and it hides the part this project is meant to show |
+
+The project owner fixed FastAPI and Next.js and left the other technical choices to the builder.
 
 ## How it works
 
@@ -106,19 +108,23 @@ One article is one chunk unless it is too long. Long articles split at numbered 
 
 Proposed references, not yet confirmed. We follow their patterns and do not copy their branding or assets:
 
-- **[Judy.legal](https://www.judy.legal/docs/ai-chat):** legal research chat with clickable source cards under each answer.
-- **[legislation.gov.uk](https://www.legislation.gov.uk/ukpga/1996/18/contents):** a law's nested table of contents, with a page for each section.
+- **[Perplexity](https://www.perplexity.ai):** how it works. A start page with one large search box, then an answer page with its sources.
+- **[Harvey](https://www.harvey.ai):** how it looks. A modern legal product with serif headings, a warm off-white background and near-black accents.
 
 ```text
-┌───────────────────────────┬──────────────────────┐
-│ Question                  │ Article 131          │
-│ Answer … [Art. 131]       │ Book › Part › Chapter│
-│ [source card] [card]      │ Full Arabic text     │
-│ Ask a question…           │ ‹ previous   next ›  │
-└───────────────────────────┴──────────────────────┘
+Start page                         Answer page
+┌───────────────────────────┐      ┌─────────────────┬────────────────┐
+│                           │      │ Your question   │ Article 000    │
+│   What do you want to     │      │ [source][source]│ Book › Chapter │
+│   know about labour law?  │  ──► │ Answer … [000]  │ Full Arabic    │
+│   [ search or ask…     ]  │      │ [ follow-up… ]  │ text           │
+│   example  example        │      │                 │ ‹ prev  next › │
+└───────────────────────────┘      └─────────────────┴────────────────┘
 ```
 
-The side panel is our addition. On a phone it opens as a sheet over the chat. The article number in the sketch is a placeholder.
+Three screens: start, answer, and a browsable contents tree of the law. Typing an article number opens that article directly.
+
+The side panel is our addition. On a phone it opens as a sheet over the answer.
 
 ## Evaluation
 
@@ -159,18 +165,17 @@ Each chunk is tested, reviewed and committed before the next starts.
 
 | # | Chunk | Done when |
 |---|---|---|
-| 1 | Law text into the database | All 298 articles and the promulgation articles are present, with none shortened; a random sample matches the Gazette |
+| 1 | Law text into the database | All 298 articles and the promulgation articles are present, with none shortened; every number is checked against the page images, and a random sample of full articles matches the Gazette |
 | 2 | Model test | The chat model is chosen from measured Arabic tool-calling results on this GPU |
 | 3 | Evaluation set | Questions and expected articles are checked by a person |
 | 4 | Search | The four search setups are compared on the evaluation set |
 | 5 | Agent loop | It answers, asks and declines correctly in tests; invented citations are rejected |
 | 6 | API | Streaming, article endpoints and failure cases work |
-| 7 | Front end (starts after the reference site is confirmed) | Chat and article panel work in both languages, on desktop and phone |
+| 7 | Front end (starts after the reference site is confirmed) | Search, answer and article screens work in both languages, on desktop and phone |
 | 8 | Final evaluation and README | Held-back results are published with known weaknesses |
 | 9 | Live demo (optional) | The hosted version passes its own evaluation run |
 
 ## Needed from the project owner
 
-1. A PDF of the Gazette text. Automated downloads from Manshurat and the ILO failed.
-2. A check of the expected articles in the evaluation set, ideally with someone who knows labour law.
-3. Confirmation of the front-end reference site.
+1. A check of the expected articles in the evaluation set, ideally with someone who knows labour law.
+2. Confirmation of the front-end reference site.
